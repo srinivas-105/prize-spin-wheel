@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prize Spin Wheel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🎡</span>
+                <h1>Prize Spin Wheel</h1>
+            </div>
+            <button class="edit-btn" id="editBtn" title="Edit Wheel">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                </svg>
+                <span>Edit Wheel</span>
+            </button>
+        </header>
+
+        <main class="main-content">
+            <div class="wheel-container">
+                <div class="wheel-pointer">
+                    <svg viewBox="0 0 24 36" fill="currentColor">
+                        <path d="M12 2L2 34h20L12 2z"/>
+                    </svg>
+                </div>
+                <canvas id="wheelCanvas" width="500" height="500"></canvas>
+                <button class="spin-button" id="spinBtn">
+                    <span class="spin-text">SPIN</span>
+                </button>
+            </div>
+
+            <div class="status-message" id="statusMessage">
+                Click SPIN to try your luck!
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>🎉 Good luck! May the odds be in your favor! 🎉</p>
+        </footer>
+    </div>
+
+    <!-- Winner Modal -->
+    <div class="modal" id="winnerModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content winner-modal">
+            <div class="winner-celebration">
+                <div class="winner-glow"></div>
+                <h2 class="winner-prize" id="winnerPrizeText">Prize Name</h2>
+            </div>
+            <div class="winner-footer">
+                <button class="btn btn-primary" id="spinAgainBtn">Spin Again</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal" id="editModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content edit-modal">
+            <div class="edit-header">
+                <h2>Edit Wheel Prizes</h2>
+                <button class="close-btn" id="closeEditBtn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="edit-body">
+                <div class="add-prize-form">
+                    <input type="text" id="newPrizeInput" placeholder="Enter prize name..." maxlength="30">
+                    <input type="color" id="newPrizeColor" value="#FF6B6B">
+                    <button class="btn btn-add" id="addPrizeBtn">Add</button>
+                </div>
+                <div class="prizes-list" id="prizesList"></div>
+            </div>
+            <div class="edit-footer">
+                <button class="btn btn-secondary" id="cancelEditBtn">Cancel</button>
+                <button class="btn btn-primary" id="saveEditBtn">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="confettiCanvas"></canvas>
+    <script src="script.js"></script>
+</body>
+</html>
