@@ -120,21 +120,20 @@ function getWinningPrize() {
 
 function spinWheel() {
     if (isSpinning) return;
-    initAudio(); isSpinning = true;
+    initAudio();
+    isSpinning = true;
     document.getElementById('spinBtn').disabled = true;
     document.getElementById('statusMessage').textContent = 'Spinning... 🎰';
 
-    // Reset winning prize index to get a fresh random prize each spin
     winningPrizeIndex = -1;
-    
+
     const winIndex = getWinningPrize();
     const segDeg = 360 / prizes.length;
     const fullRots = 5 + Math.floor(Math.random() * 3);
     const target = fullRots * 360 + 270 - (winIndex * segDeg + segDeg / 2);
     const finalTarget = target + (Math.random() - 0.5) * segDeg * 0.8;
-    // Start from 0 each time to ensure consistent fast spin
-    const startRot = 0;
-    const totalRot = finalTarget - startRot;
+    const startRot = currentRotation;
+    const totalRot = finalTarget;
     const duration = 6000, startTime = performance.now();
     let lastTick = startRot;
 
@@ -150,8 +149,6 @@ function spinWheel() {
         if (progress < 1) { requestAnimationFrame(animate); return; }
         const fa = (currentRotation % 360 + 360) % 360;
         const winner = Math.floor(((270 - fa + 360) % 360) / segDeg) % prizes.length;
-        // Save the final rotation for the next spin
-        currentRotation = currentRotation % 360;
         isSpinning = false;
         document.getElementById('spinBtn').disabled = false;
         showWinner(winner);
@@ -246,9 +243,13 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('addPrizeBtn').addEventListener('click', addNewPrize);
     document.getElementById('newPrizeInput').addEventListener('keypress', e => { if(e.key==='Enter') addNewPrize(); });
     document.getElementById('saveEditBtn').addEventListener('click', savePrizesChanges);
-    document.getElementById('spinAgainBtn').onclick = () => {
+
+    // ✅ FIX: Spin Again button wired here properly
+    document.getElementById('spinAgainBtn').addEventListener('click', () => {
         document.getElementById('winnerModal').classList.remove('active');
-    };
+        setTimeout(() => spinWheel(), 300);
+    });
+
     document.querySelectorAll('.modal-overlay').forEach(o => o.addEventListener('click', () => o.parentElement.classList.remove('active')));
     document.addEventListener('keydown', e => { if(e.key==='Escape') document.querySelectorAll('.modal.active').forEach(m=>m.classList.remove('active')); });
 });
