@@ -3,26 +3,26 @@
    ======================================== */
 
 const DEFAULT_PRIZES = [
-    { id: 1, name: 'Money', color: '#FF6B6B' },
-    { id: 2, name: 'iPhone', color: '#4ECDC4' },
-    { id: 3, name: 'Car', color: '#45B7D1' },
-    { id: 4, name: 'Laptop', color: '#96CEB4' },
-    { id: 5, name: 'Cash', color: '#FFEAA7' },
-    { id: 6, name: 'Gift Card', color: '#DDA0DD' },
-    { id: 7, name: 'TV', color: '#98D8C8' },
-    { id: 8, name: 'Watch', color: '#F7DC6F' },
-    { id: 9, name: 'Trip', color: '#BB8FCE' },
-    { id: 10, name: 'House', color: '#85C1E9' },
-    { id: 11, name: 'Gold', color: '#F8B500' },
-    { id: 12, name: 'Diamond', color: '#00FFFF' },
-    { id: 13, name: 'Phone', color: '#FF69B4' },
-    { id: 14, name: 'Bike', color: '#32CD32' },
-    { id: 15, name: 'Console', color: '#FF4500' },
-    { id: 16, name: 'Camera', color: '#9370DB' },
-    { id: 17, name: 'Tablet', color: '#20B2AA' },
-    { id: 18, name: 'Speaker', color: '#FF6347' },
-    { id: 19, name: 'Bonus', color: '#7B68EE' },
-    { id: 20, name: 'Jackpot', color: '#FFD700' }
+    { id: 1, name: 'Civil services', color: '#FF6B6B' },
+    { id: 2, name: 'Automobile engineering', color: '#4ECDC4' },
+    { id: 3, name: 'Software Engineer', color: '#45B7D1' },
+    { id: 4, name: 'Collector', color: '#96CEB4' },
+    { id: 5, name: 'Politician', color: '#FFEAA7' },
+    { id: 6, name: 'Police', color: '#DDA0DD' },
+    { id: 7, name: 'Teacher', color: '#98D8C8' },
+    { id: 8, name: 'Fashion designer', color: '#F7DC6F' },
+    { id: 9, name: 'Contractor', color: '#BB8FCE' },
+    { id: 10, name: 'Photographer', color: '#85C1E9' },
+    { id: 11, name: 'Business', color: '#F8B500' },
+    { id: 12, name: 'Loco pilot', color: '#00FFFF' },
+    { id: 13, name: 'Any govt job', color: '#FF69B4' },
+    { id: 14, name: 'House wife', color: '#32CD32' },
+    { id: 15, name: 'Modeling', color: '#FF4500' },
+    { id: 16, name: 'Driver', color: '#9370DB' },
+    { id: 17, name: 'Transport officer', color: '#20B2AA' },
+    { id: 18, name: 'Chartered accountant', color: '#FF6347' },
+    { id: 19, name: 'Civil engineering', color: '#7B68EE' },
+    { id: 20, name: 'Influencer', color: '#FFD700' }
 ];
 
 const STORAGE_KEY = 'prizeWheelConfig';
