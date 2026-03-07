@@ -132,7 +132,9 @@ function spinWheel() {
     const fullRots = 5 + Math.floor(Math.random() * 3);
     const target = fullRots * 360 + 270 - (winIndex * segDeg + segDeg / 2);
     const finalTarget = target + (Math.random() - 0.5) * segDeg * 0.8;
-    const startRot = currentRotation, totalRot = finalTarget - startRot;
+    // Start from 0 each time to ensure consistent fast spin
+    const startRot = 0;
+    const totalRot = finalTarget - startRot;
     const duration = 6000, startTime = performance.now();
     let lastTick = startRot;
 
@@ -148,6 +150,8 @@ function spinWheel() {
         if (progress < 1) { requestAnimationFrame(animate); return; }
         const fa = (currentRotation % 360 + 360) % 360;
         const winner = Math.floor(((270 - fa + 360) % 360) / segDeg) % prizes.length;
+        // Save the final rotation for the next spin
+        currentRotation = currentRotation % 360;
         isSpinning = false;
         document.getElementById('spinBtn').disabled = false;
         showWinner(winner);
@@ -250,4 +254,3 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 window.prizeWheel = { getPrizes:()=>prizes, setWinningPrize:i=>{winningPrizeIndex=i;}, spin:spinWheel, reload:()=>{loadPrizes();drawWheel(0);} };
-
