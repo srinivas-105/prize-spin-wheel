@@ -124,6 +124,9 @@ function spinWheel() {
     document.getElementById('spinBtn').disabled = true;
     document.getElementById('statusMessage').textContent = 'Spinning... 🎰';
 
+    // Reset winning prize index to get a fresh random prize each spin
+    winningPrizeIndex = -1;
+    
     const winIndex = getWinningPrize();
     const segDeg = 360 / prizes.length;
     const fullRots = 5 + Math.floor(Math.random() * 3);
@@ -247,3 +250,4 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 window.prizeWheel = { getPrizes:()=>prizes, setWinningPrize:i=>{winningPrizeIndex=i;}, spin:spinWheel, reload:()=>{loadPrizes();drawWheel(0);} };
+
